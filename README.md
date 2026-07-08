@@ -34,7 +34,7 @@ npx serve .
 ## 相关项目
 
 - 入口站：[lancy.site](https://lancy.site) —— 兰心 AI 实验室
-- AI 漫剧：[comic.lancy.site](https://comic.lancy.site)
+- AI 简历助手：[resume.lancy.site](https://resume.lancy.site)
 - 公众号优化：[blog.lancy.site](https://blog.lancy.site)
 
 ## License
