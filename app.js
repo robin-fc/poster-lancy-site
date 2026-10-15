@@ -56,7 +56,7 @@ const DEFAULT_SYSTEM_PROMPT = `你是一位专业的 AI 图像生成提示词工
   - 像素值: "1024x1024" 等
 - quality: 可选 "auto", "low", "medium", "high"
 
-#### 如果是 agnes 格式（agnes-image-2.0-flash 等）：
+#### 如果是 agnes 格式（agnes-image-2.5-flash 等）：
 - size: "1024x1024"、"1024x768"、"768x1024" 等
 - 当用户上传了参考图片或引用了之前的生成结果时，系统会自动走图生图模式（传入 image 数组），你需要在 prompt 中描述如何编辑/转换输入图片
 
@@ -165,12 +165,12 @@ const PROVIDERS = {
     name: 'Agnes AI（免费）',
     chat: {
       url: 'https://apihub.agnes-ai.com/v1/chat/completions',
-      models: ['agnes-2.0-flash'],
+      models: ['agnes-2.5-flash'],
     },
     image: {
       url: 'https://apihub.agnes-ai.com/v1/images/generations',
       format: 'agnes',
-      models: ['agnes-image-2.0-flash', 'agnes-image-2.1-flash'],
+      models: ['agnes-image-2.5-flash', 'agnes-image-2.1-flash'],
     },
   },
   custom: {
@@ -270,6 +270,12 @@ function loadConfig() {
     const saved = localStorage.getItem('ai-image-config');
     if (saved) {
       Object.assign(state.config, JSON.parse(saved));
+      if (state.config.chatProvider === 'agnes' && state.config.chatModel === 'agnes-2.0-flash') {
+        state.config.chatModel = 'agnes-2.5-flash';
+      }
+      if (state.config.imageProvider === 'agnes' && state.config.imageModel === 'agnes-image-2.0-flash') {
+        state.config.imageModel = 'agnes-image-2.5-flash';
+      }
     }
   } catch (e) {
     console.warn('加载配置失败:', e);
@@ -607,7 +613,7 @@ async function callImageModel(prompt, params, images) {
 /**
  * Agnes 格式图像生成（/v1/images/generations）
  * 支持文生图和图生图（通过 image 数组传入参考图片）
- * 文档：https://agnes-ai.com/doc/agnes-image-20-flash
+ * 文档：https://agnes-ai.com/en/docs
  */
 async function callAgnesImageModel(prompt, params, url, images) {
   const timeoutMs = state.config.imageTimeout * 1000;
