@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "chat": {
+    "provider": "格式校验示例（不联网）",
+    "mode": "public",
+    "base": "https://example.com/v1",
+    "model": "text-example"
+  },
+  "image": {
+    "provider": "",
+    "mode": "public",
+    "base": "",
+    "model": ""
+  }
+}

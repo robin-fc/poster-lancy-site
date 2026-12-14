@@ -1,0 +1,11 @@
+.git
+.vercel
+.uploads
+docs
+tests
+scripts
+node_modules
+README.md
+AGENTS.md
+.env*
+*.log

@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /docs/
+Disallow: /tests/
+Disallow: /scripts/
+Disallow: /.git/
+Disallow: /.uploads/
+Sitemap: https://poster.lancy.site/sitemap.xml

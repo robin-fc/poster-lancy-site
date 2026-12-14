@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "template": "editorial",
+  "size": "portrait",
+  "brand": "街角花店",
+  "title": "周末花束\n到店有礼",
+  "selling": "鲜花第二束半价\n赠送手写祝福卡",
+  "when": "12 月 19–20 日 · 10:00–18:00",
+  "where": "街角花店 · 城市广场店",
+  "cta": "到店出示海报，即可参与",
+  "note": "限到店购买，每人限享一次",
+  "foreground": "#1c3328",
+  "background": "#e4e8d0",
+  "accent": "#587047",
+  "font": "serif",
+  "titleScale": 100,
+  "overlay": 80,
+  "image": ""
+}
